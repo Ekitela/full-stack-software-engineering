@@ -14,17 +14,17 @@ import {
   MembershipSchema,
 } from './schemas/membership.schema.js';
 
+import {
+  User,
+  UserSchema,
+} from '../users/schemas/user.schema.js';
+
 @Module({
   imports: [
     MongooseModule.forFeature([
-      {
-        name: Community.name,
-        schema: CommunitySchema,
-      },
-      {
-        name: Membership.name,
-        schema: MembershipSchema,
-      },
+      { name: Community.name, schema: CommunitySchema },
+      { name: Membership.name, schema: MembershipSchema },
+      { name: User.name, schema: UserSchema },
     ]),
   ],
   controllers: [CommunitiesController],
